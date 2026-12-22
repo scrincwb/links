@@ -25,8 +25,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="diego-busto.webp">
-    <link rel="preload" as="image" href="bg-cde-noite.webp">
+    <link rel="preload" as="image" href="diego-busto-640.webp">
+    <link rel="preload" as="image" href="bg-cde-noite-600.webp">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         i, em, cite, address, dfn, var { font-style: normal; } /* nada em itálico */
@@ -565,7 +565,85 @@
             .fan-stage img:nth-child(6) { transform: rotate(16deg); }
             .fan-stage img:nth-child(7) { transform: rotate(24deg); }
         }
-    </style>
+
+        /* ══════════ v9 (22/12): bio mais dinâmica e clicável ══════════ */
+        /* menu: alvo de toque de 44px */
+        .topnav-track a { padding: 12px 9px; font-size: 13.5px; line-height: 20px; }
+        @media (max-width: 380px) { .topnav-track a { padding: 12px 7px; font-size: 12.5px; } }
+
+        /* capa mais curta: a 1ª tela mostra quem é + escolha do assunto + 1 botão */
+        .hero { padding-top: calc(62px + env(safe-area-inset-top)); }
+        .hero-bg { height: 430px; }
+        .hero-stage { height: clamp(170px, 46vw, 192px); }
+        .hero-ghost { font-size: clamp(56px, 17vw, 72px); top: 4px; }
+        .hero-info { margin-top: -30px; }
+        .hero-brand { font-size: 12px; letter-spacing: 0.2em; }
+        .hero-name { font-size: clamp(58px, 16.5vw, 72px); }
+        .hero-tagline { font-size: 16px; margin-top: 6px; }
+
+        /* faixa ao vivo: seguidores + dólar do dia */
+        .live-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+        .live-strip .reach { margin-top: 0; padding: 6px 11px; font-size: 13.5px; gap: 7px; }
+        .live-strip .dolar[hidden] { display: none; }
+
+        /* escolha do assunto */
+        .intent { margin-top: 14px; text-align: center; }
+        .intent-q { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.01em; }
+        .intent-q b { color: var(--gold-hi); font-weight: 800; }
+        .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+        .chip {
+            display: flex; align-items: center; justify-content: center; gap: 7px;
+            min-height: 48px; padding: 6px 8px; border-radius: 14px;
+            background: rgba(19, 35, 74, 0.78); border: 1.5px solid rgba(232, 199, 122, 0.42);
+            font-size: 15px; font-weight: 800; color: #F5F1E8;
+            transition: transform 0.14s ease, background 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .chip svg { width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: var(--gold-hi); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .chip:active { transform: scale(0.96); }
+        .chip[aria-pressed="true"] { background: var(--gold-fill); color: var(--ink); border-color: transparent; box-shadow: 0 10px 22px -12px rgba(212, 164, 76, 0.9); }
+        .chip[aria-pressed="true"] svg { stroke: var(--ink); }
+
+        /* cartão que muda conforme o assunto */
+        .pick { margin-top: 12px; padding: 18px 16px 16px; text-align: left; }
+        .pick-kicker { display: block; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-hi); }
+        .pick-title { margin-top: 4px; font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase; }
+        .pick-text { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--soft); }
+        .pick-text b { color: #FFFFFF; font-weight: 800; }
+        .pick .btn { margin-top: 14px; text-transform: none; letter-spacing: 0; font-size: 17px; }
+        .pick-more { display: grid; gap: 8px; margin-top: 10px; }
+        .pick-link {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            min-height: 52px; padding: 10px 14px; border-radius: 14px;
+            background: rgba(11, 22, 48, 0.55); border: 1px solid rgba(232, 199, 122, 0.28);
+            font-size: 15.5px; font-weight: 700; color: #F5F1E8; line-height: 1.3;
+        }
+        .pick-link small { display: block; font-size: 14px; font-weight: 600; color: var(--soft); margin-top: 2px; }
+        .pick-link .tag { flex-shrink: 0; padding: 4px 9px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgba(212, 164, 76, 0.16); color: var(--gold-soft); border: 1px solid rgba(232, 199, 122, 0.4); }
+        .pick-link:active { transform: scale(0.98); }
+        .pick-note { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-align: center; }
+        .pick-panel { animation: rise 0.45s var(--ease) both; }
+        .pick-panel[hidden] { display: none; }
+
+        /* app Paraguai na Mão */
+        .app-card { margin-top: 16px; padding: 18px 16px; display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+        .app-icon { width: 64px; height: 64px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.8); overflow: hidden; }
+        .app-icon img { width: 64px; height: 64px; }
+        .app-name { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }
+        .app-text { margin-top: 3px; font-size: 15px; line-height: 1.45; color: var(--soft); }
+        .app-text b { color: var(--gold-soft); font-weight: 800; }
+        .app-card .btn { grid-column: 1 / -1; text-transform: none; letter-spacing: 0; font-size: 17px; }
+
+        /* último vídeo do YouTube */
+        .yt-card { display: block; margin-top: 12px; overflow: hidden; padding: 0; }
+        .yt-card[hidden] { display: none; }
+        .yt-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #0E1B3A; }
+        .yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .panel[hidden] { display: none; }
+        .yt-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--gold-fill); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.9); }
+        .yt-play svg { width: 26px; height: 26px; fill: var(--ink); margin-left: 4px; }
+        .yt-new { position: absolute; left: 12px; top: 12px; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(11, 22, 48, 0.85); color: var(--gold-soft); border: 1px solid var(--line); }
+        .yt-title { display: block; padding: 12px 14px 14px; font-size: 16px; font-weight: 800; line-height: 1.35; color: #FFFFFF; }
+        </style>
 </head>
 <body>
 
@@ -580,69 +658,145 @@
     <a class="topnav-logo" href="#topo" aria-label="Voltar ao topo"><img src="logo-ddf.webp" width="34" height="34" alt=""></a>
     <div class="topnav-track" id="topnav-track">
         <span class="topnav-ind" id="topnav-ind" aria-hidden="true"></span>
-        <a href="#assessoria">Assessoria</a>
+        <a href="#pra-voce" data-i="morar">Assessoria</a>
         <a href="#offer">Guias</a>
         <a href="#gratis">Grátis</a>
+        <a href="#app">App</a>
         <a href="#redes">Redes</a>
-        <a href="#mais">Mais</a>
     </div>
 </nav>
 
 <main class="page" id="topo">
 
-    <!-- CAPA: foto real de CDE à noite + recorte do Diego com halo dourado -->
+    <!-- CAPA (mais curta na v9): foto real de CDE à noite + recorte do Diego -->
     <header class="hero">
-        <div class="hero-bg" aria-hidden="true"><img src="bg-cde-noite.webp" width="900" height="1117" alt="" fetchpriority="high"></div>
+        <div class="hero-bg" aria-hidden="true"><img src="bg-cde-noite-600.webp" width="600" height="745" alt="" fetchpriority="high"></div>
         <div class="hero-stage">
             <div class="hero-rays" aria-hidden="true"></div>
             <div class="hero-halo" aria-hidden="true"></div>
             <div class="hero-ghost" aria-hidden="true">Ciudad<br>del Este</div>
             <div class="hero-diego-wrap">
-                <img class="hero-diego" src="diego-busto.webp" width="916" height="1000" alt="Diego com a camisa da seleção do Paraguai" fetchpriority="high">
+                <img class="hero-diego" src="diego-busto-640.webp" width="640" height="699" alt="Diego com a camisa da seleção do Paraguai" fetchpriority="high">
             </div>
             <span class="spark s1" aria-hidden="true"><svg><use href="#star"/></svg></span>
             <span class="spark s2" aria-hidden="true"><svg><use href="#star"/></svg></span>
-            <span class="spark s3" aria-hidden="true"><svg><use href="#star"/></svg></span>
         </div>
         <div class="hero-info">
-            <p class="hero-brand">Diretamente da Fronteira</p>
-            <h1 class="hero-name"><span class="gold-text">Diego</span><span class="spark" aria-hidden="true"><svg><use href="#star"/></svg></span></h1>
+            <h1 class="hero-name"><span class="gold-text">Diego</span></h1>
             <p class="hero-tagline">Brasileiro morando em Ciudad del Este. Residência, empresa e impostos, <b>do jeito certo.</b></p>
-            <p class="reach"><span class="live" aria-hidden="true"></span><span><strong id="reach-total" class="count">+256 mil seguidores</strong> somando as redes</span></p>
+            <div class="live-strip">
+                <p class="reach"><span class="live" aria-hidden="true"></span><span><strong id="reach-total" class="count">+256 mil seguidores</strong></span></p>
+                <p class="reach dolar" id="dolar-hoje" hidden><span>Dólar hoje <strong id="dolar-valor"></strong></span></p>
+            </div>
         </div>
     </header>
 
-    <!-- SEGUNDO CAMINHO NA 1ª TELA: guias em PDF (rola até o bloco de guias) -->
-    <a class="guias-strip glass" href="#offer" data-id="guias-ancora" data-nome="Guias em PDF (ver guias)">
-        <span>
-            <span class="gs-name">Guias do Paraguai em PDF</span>
-            <span class="gs-sub">a partir de R$ 9,90</span>
-        </span>
-        <span class="gs-go">Ver guias <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-    </a>
+    <!-- ESCOLHA DO ASSUNTO: quem chega de um Reel cai direto na oferta certa (?i=carro abre já escolhido) -->
+    <section class="intent" id="pra-voce">
+        <p class="intent-q">Você veio pelo vídeo de <b>quê?</b></p>
+        <div class="chips" role="group" aria-label="Escolha o assunto">
+            <button type="button" class="chip" data-i="morar" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Morar</button>
+            <button type="button" class="chip" data-i="carro" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg>Carro</button>
+            <button type="button" class="chip" data-i="empresa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/><path d="M3 12h18"/></svg>Empresa</button>
+            <button type="button" class="chip" data-i="iphone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg>iPhone</button>
+            <button type="button" class="chip" data-i="compras" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Compras</button>
+            <button type="button" class="chip" data-i="ponte" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16h20"/><path d="M4 16c3-6 13-6 16 0"/><path d="M8 16v-3M12 16v-4M16 16v-3"/></svg>Ponte</button>
+        </div>
 
-    <!-- ASSESSORIA (ação principal, logo abaixo da capa) -->
+        <div class="pick glass" aria-live="polite">
+            <!-- MORAR -->
+            <div class="pick-panel" data-p="morar">
+                <span class="pick-kicker">Assessoria com o Diego</span>
+                <h2 class="pick-title gold-text">Morar no Paraguai</h2>
+                <p class="pick-text">Residência, empresa e impostos, planejados pro seu caso. <b>Você fala direto comigo.</b></p>
+                <a class="btn btn-gold shine" data-id="wa-morar" data-nome="Morar: WhatsApp" href="go/?s=wa-morar"><svg aria-hidden="true"><use href="#wa"/></svg> Contar meu caso no WhatsApp</a>
+                <div class="pick-more">
+                    <a class="pick-link" data-id="assessoria" data-nome="Morar: página da assessoria" href="go/?s=assessoria"><span>Como funciona a assessoria<small>Residência e cédula paraguaia</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    <a class="pick-link" data-id="guia-morar" data-nome="Morar: Guia Morar (R$ 19,90)" href="go/?s=guia-morar"><span>Guia Morar no Paraguai<small>PDF para começar</small></span><span class="tag">R$ 19,90</span></a>
+                </div>
+            </div>
+            <!-- CARRO (mesmo caminho do fluxo CARRO do ManyDDF: cédula + admissão temporária; valores só na /documentacao/) -->
+            <div class="pick-panel" data-p="carro" hidden>
+                <span class="pick-kicker">Carro do Paraguai no Brasil</span>
+                <h2 class="pick-title gold-text">Dá sim. Do jeito certo.</h2>
+                <p class="pick-text">Para rodar no Brasil, o caminho é a <b>cédula paraguaia + a admissão temporária do carro</b>. A gente cuida da documentação com você.</p>
+                <a class="btn btn-gold shine" data-id="wa-carro" data-nome="Carro: WhatsApp" href="go/?s=wa-carro"><svg aria-hidden="true"><use href="#wa"/></svg> Quero que façam pra mim</a>
+                <div class="pick-more">
+                    <a class="pick-link" data-id="documentacao" data-nome="Carro: valores e documentação" href="go/?s=documentacao"><span>Ver valores e documentação<small>Pacotes de residência e cédula</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    <a class="pick-link" data-id="guia-carro" data-nome="Carro: guia (R$ 9,90)" href="go/?s=guia-carro"><span>Guia: levar o carro do Paraguai para o Brasil<small>PDF, os caminhos legais</small></span><span class="tag">R$ 9,90</span></a>
+                    <a class="pick-link" data-id="gratis-carro" data-nome="Carro: guia grátis" href="go/?s=gratis-carro"><span>Comprar carro no Paraguai sendo brasileiro<small>Guia grátis</small></span><span class="tag">Grátis</span></a>
+                </div>
+            </div>
+            <!-- EMPRESA -->
+            <div class="pick-panel" data-p="empresa" hidden>
+                <span class="pick-kicker">Assessoria com o Diego</span>
+                <h2 class="pick-title gold-text">Empresa no Paraguai</h2>
+                <p class="pick-text">RUC, empresa e impostos <b>planejados pro seu caso</b>, junto com a sua residência.</p>
+                <a class="btn btn-gold shine" data-id="wa-empresa" data-nome="Empresa: WhatsApp" href="go/?s=wa-empresa"><svg aria-hidden="true"><use href="#wa"/></svg> Contar meu caso no WhatsApp</a>
+                <div class="pick-more">
+                    <a class="pick-link" data-id="empresa" data-nome="Empresa: guia RUC, SRL ou EAS" href="go/?s=empresa"><span>Abrir empresa: RUC, SRL ou EAS<small>Guia 2026 no site</small></span><span class="tag">Grátis</span></a>
+                    <a class="pick-link" data-id="plano" data-nome="Empresa: Plano Paraguai Sem Cilada" href="go/?s=plano"><span>Plano Paraguai Sem Cilada<small>9 guias + 3 bônus</small></span><span class="tag">R$ 147</span></a>
+                </div>
+            </div>
+            <!-- IPHONE (sem WhatsApp: compra e preço são direto com a loja) -->
+            <div class="pick-panel" data-p="iphone" hidden>
+                <span class="pick-kicker">Antes de comprar</span>
+                <h2 class="pick-title gold-text">iPhone no Paraguai</h2>
+                <p class="pick-text">Novo, usado ou recondicionado: <b>veja a diferença antes de ir</b>. E compare os preços das lojas no app.</p>
+                <a class="btn btn-gold shine" data-id="gratis-iphone" data-nome="iPhone: guia grátis" href="go/?s=gratis-iphone">Ler o guia grátis do iPhone <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <div class="pick-more">
+                    <a class="pick-link" data-id="app" data-nome="iPhone: app PNM" href="go/?s=app"><span>Preços das lojas no app Paraguai na Mão<small class="js-app-sub">Dólar do dia e cota de compras</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    <a class="pick-link" data-id="gratis-cota" data-nome="iPhone: guia cota" href="go/?s=gratis-cota"><span>Cota de compras: como funciona<small>Guia grátis</small></span><span class="tag">Grátis</span></a>
+                </div>
+                <p class="pick-note">Eu indico lojas. Não vendo nem envio produtos.</p>
+            </div>
+            <!-- COMPRAS -->
+            <div class="pick-panel" data-p="compras" hidden>
+                <span class="pick-kicker">Compras em Ciudad del Este</span>
+                <h2 class="pick-title gold-text">Compras sem susto na volta</h2>
+                <p class="pick-text">A <b>cota de US$ 500</b> por terra e como voltar tranquilo, sem susto.</p>
+                <a class="btn btn-gold shine" data-id="gratis-compras" data-nome="Compras: guia grátis" href="go/?s=gratis-compras">Ler o guia grátis de compras <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <div class="pick-more">
+                    <a class="pick-link" data-id="gratis-cota" data-nome="Compras: guia cota" href="go/?s=gratis-cota"><span>Cota de compras: como funciona<small>Guia grátis</small></span><span class="tag">Grátis</span></a>
+                    <a class="pick-link" data-id="app" data-nome="Compras: app PNM" href="go/?s=app"><span>Preços das lojas no app Paraguai na Mão<small class="js-app-sub">Dólar do dia e cota de compras</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="pick-note">Eu indico lojas. Não vendo nem envio produtos.</p>
+            </div>
+            <!-- PONTE -->
+            <div class="pick-panel" data-p="ponte" hidden>
+                <span class="pick-kicker">Travessia</span>
+                <h2 class="pick-title gold-text">Ponte da Amizade</h2>
+                <p class="pick-text">Como atravessar em 2026 e o que muda com a <b>biometria da mão</b>.</p>
+                <a class="btn btn-gold shine" data-id="gratis-ponte" data-nome="Ponte: guia Fronteira Inteligente" href="go/?s=gratis-ponte">Ler o guia grátis da ponte <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <div class="pick-more">
+                    <a class="pick-link" data-id="gratis-mao" data-nome="Ponte: guia biometria" href="go/?s=gratis-mao"><span>A biometria da mão na Ponte da Amizade<small>Guia grátis</small></span><span class="tag">Grátis</span></a>
+                    <a class="pick-link" data-id="app" data-nome="Ponte: app PNM" href="go/?s=app"><span>App Paraguai na Mão<small>Dólar do dia, cota e lojas</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASSESSORIA -->
     <section class="panel glass" id="assessoria" data-menu="Assessoria">
         <h2 class="panel-title gold-text">Morar no Paraguai</h2>
         <span class="f-sign">com o Diego</span>
         <p class="panel-text">Residência, empresa e impostos, planejados pro seu caso. Você fala direto comigo.</p>
         <div class="top-actions">
-            <a class="btn btn-gold shine" data-id="assessoria-site" data-nome="Assessoria (página)" href="https://diretamentedafronteira.com.br/assessoria-imigratoria/" target="_blank" rel="noopener">Quero morar legal no Paraguai</a>
-            <a id="cta-principal" class="btn btn-line" data-id="assessoria-whatsapp" data-nome="Assessoria WhatsApp" href="https://wa.me/595991233424?text=Ol%C3%A1%2C%20Diego!%20Vim%20pelo%20seu%20link.%20Quero%20montar%20minha%20base%20no%20Paraguai%20(resid%C3%AAncia%20%2F%20empresa%20%2F%20impostos).%20Meu%20caso%20%C3%A9%3A%20" target="_blank" rel="noopener">
+            <a class="btn btn-gold shine" data-id="assessoria" data-nome="Assessoria (página)" href="go/?s=assessoria">Quero morar legal no Paraguai</a>
+            <a id="cta-principal" class="btn btn-line" data-id="wa-morar" data-nome="Assessoria WhatsApp" href="go/?s=wa-morar">
                 <svg aria-hidden="true"><use href="#wa"/></svg> Contar meu caso
             </a>
         </div>
     </section>
 
-
-    <!-- GUIAS DO PARAGUAI (pagos): Plano Paraguai Sem Cilada + guia avulso de entrada. Sem .reveal: já nasce visível. Preço/contagem conferidos em fronteiraplay.com/api/colecao.php (14/11/2026) -->
+    <!-- GUIAS DO PARAGUAI (pagos). Preço/contagem conferidos em fronteiraplay.com/api/colecao.php (22/12/2026: Plano R$ 147, 9 guias + 3 bônus) -->
     <section class="guias in glass" id="offer" data-menu="Guias">
         <h2 class="fc-title gold-text">Guias do Paraguai</h2>
         <span class="f-sign">em PDF</span>
 
         <span class="g-kicker">Guia avulso · para começar</span>
-        <a class="paid glass" data-id="guia-morar-pago" data-nome="Guia Morar no Paraguai (R$ 19,90)" href="https://fronteiraplay.com/ebook.php?slug=morar-no-paraguai" target="_blank" rel="noopener">
-            <span class="paid-bg" aria-hidden="true"><img src="bg-caminhando.webp" width="900" height="1117" alt="" loading="lazy"></span>
+        <a class="paid glass" data-id="guia-morar" data-nome="Guia Morar no Paraguai (R$ 19,90)" href="go/?s=guia-morar">
+            <span class="paid-bg" aria-hidden="true"><img data-src="bg-caminhando.webp" width="900" height="1117" alt=""></span>
             <span>
                 <span class="paid-name">Guia Morar no Paraguai</span>
                 <span class="paid-price gold-text">R$ 19,90</span>
@@ -653,19 +807,19 @@
         <div class="guias-colecao">
             <span class="g-kicker">Plano completo</span>
             <div class="fan-stage" aria-label="Capa do Plano Paraguai Sem Cilada e de 6 dos 9 guias">
-                <img src="capa-saida-fiscal.webp" width="400" height="533" alt="" loading="lazy">
-                <img src="capa-impostos.webp" width="400" height="533" alt="" loading="lazy">
-                <img src="capa-residencia.webp" width="400" height="533" alt="" loading="lazy">
-                <img src="capa-plano.webp?v=20261114" width="400" height="533" alt="" loading="lazy">
-                <img src="capa-onde-morar.webp" width="400" height="533" alt="" loading="lazy">
-                <img src="capa-dinheiro.webp" width="400" height="533" alt="" loading="lazy">
-                <img src="capa-saude.webp" width="400" height="533" alt="" loading="lazy">
+                <img data-src="capa-saida-fiscal.webp" width="400" height="533" alt="">
+                <img data-src="capa-impostos.webp" width="400" height="533" alt="">
+                <img data-src="capa-residencia.webp" width="400" height="533" alt="">
+                <img data-src="capa-plano.webp?v=20261114" width="400" height="533" alt="">
+                <img data-src="capa-onde-morar.webp" width="400" height="533" alt="">
+                <img data-src="capa-dinheiro.webp" width="400" height="533" alt="">
+                <img data-src="capa-saude.webp" width="400" height="533" alt="">
                 <span class="fan-count">9 GUIAS + 3 BÔNUS</span>
             </div>
             <div class="fc-body">
                 <p class="fc-text">Plano Paraguai Sem Cilada: os 9 guias da mudança, com o checklist dos 90 dias, a planilha de custos e o mapa de residência. Se contratar a assessoria em até 30 dias, o valor é abatido.</p>
                 <p class="price"><b class="gold-text">R$ 147</b><small>Plano completo</small></p>
-                <a id="offer-link" class="btn btn-blue" data-id="plano" data-nome="Plano Paraguai Sem Cilada (R$ 147)" href="https://fronteiraplay.com/plano.php" target="_blank" rel="noopener">Quero o Plano <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a id="offer-link" class="btn btn-blue" data-id="plano" data-nome="Plano Paraguai Sem Cilada (R$ 147)" href="go/?s=plano">Quero o Plano <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
         </div>
     </section>
@@ -673,50 +827,68 @@
     <!-- GUIAS GRÁTIS -->
     <h2 class="section-title reveal" id="gratis" data-menu="Grátis"><span class="st gold-text">Guias grátis</span><span class="sub" aria-hidden="true">leia agora</span></h2>
     <div class="rail reveal-rail" aria-label="Guias grátis">
-        <a class="gcard glass" data-id="gratis-biometria" data-nome="Guia grátis: biometria da mão" href="https://diretamentedafronteira.com.br/ebookmao/" target="_blank" rel="noopener">
-            <span class="gcover"><img src="gratis-biometria.webp" width="400" height="566" alt="" loading="lazy"><b class="badge">Grátis</b></span>
+        <a class="gcard glass" data-id="gratis-mao" data-nome="Guia grátis: biometria da mão" href="go/?s=gratis-mao">
+            <span class="gcover"><img data-src="gratis-biometria.webp" width="400" height="566" alt=""><b class="badge">Grátis</b></span>
             <span class="gtitle">A Receita vai ler a sua mão: a biometria na Ponte da Amizade</span>
             <span class="gmore">Ler <svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
-        <a class="gcard glass" data-id="gratis-iphone" data-nome="Guia grátis: iPhone no Paraguai" href="https://diretamentedafronteira.com.br/ebookiphone/" target="_blank" rel="noopener">
-            <span class="gcover"><img src="gratis-iphone.webp" width="400" height="566" alt="" loading="lazy"><b class="badge">Grátis</b></span>
+        <a class="gcard glass" data-id="gratis-iphone" data-nome="Guia grátis: iPhone no Paraguai" href="go/?s=gratis-iphone">
+            <span class="gcover"><img data-src="gratis-iphone.webp" width="400" height="566" alt=""><b class="badge">Grátis</b></span>
             <span class="gtitle">iPhone no Paraguai: novo, usado ou recondicionado?</span>
             <span class="gmore">Ler <svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
-        <a class="gcard glass" data-id="gratis-ponte" data-nome="Guia grátis: Fronteira Inteligente" href="https://diretamentedafronteira.com.br/ebookponte/" target="_blank" rel="noopener">
-            <span class="gcover"><img src="gratis-ponte.webp" width="400" height="566" alt="" loading="lazy"><b class="badge">Grátis</b></span>
+        <a class="gcard glass" data-id="gratis-ponte" data-nome="Guia grátis: Fronteira Inteligente" href="go/?s=gratis-ponte">
+            <span class="gcover"><img data-src="gratis-ponte.webp" width="400" height="566" alt=""><b class="badge">Grátis</b></span>
             <span class="gtitle">Fronteira Inteligente: como atravessar a Ponte da Amizade em 2026</span>
             <span class="gmore">Ler <svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
     </div>
     <p class="rail-hint" aria-hidden="true">Arraste para ver os 3 <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></p>
 
-    <!-- REDES EM DESTAQUE (números ao vivo via stats.json - não remover data-network nem #reach-total) -->
+    <!-- APP PARAGUAI NA MÃO (números reais via dados.php → API do PNM; sem dado, fica o texto fixo) -->
+    <section id="app" data-menu="App">
+        <h2 class="section-title reveal"><span class="st gold-text">Paraguai na Mão</span><span class="sub" aria-hidden="true">o app</span></h2>
+        <div class="app-card glass reveal">
+            <span class="app-icon"><img data-src="app-pnm-128.webp" width="64" height="64" alt=""></span>
+            <div>
+                <p class="app-name">Preços das lojas de Ciudad del Este no celular</p>
+                <p class="app-text" id="app-text">Dólar do dia, cota de compras e as lojas da fronteira em um só lugar.</p>
+            </div>
+            <a class="btn btn-gold" data-id="app" data-nome="App PNM (baixar)" href="go/?s=app">Baixar o app <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+    </section>
+
+    <!-- REDES + ÚLTIMO VÍDEO (números ao vivo via stats.json - não remover data-network nem #reach-total) -->
     <section id="redes" class="nets-wrap" data-menu="Redes">
         <h2 class="section-title reveal"><span class="st gold-text">Siga nas redes</span><span class="sub handle" aria-hidden="true">@diretamentedafronteira</span></h2>
         <div class="nets">
-        <a class="net glass reveal" href="https://www.instagram.com/diretamentedafronteira" target="_blank" rel="noopener" data-id="seguir-instagram" data-nome="Instagram (seguir)">
+        <a class="net glass reveal" href="go/?s=instagram" data-id="instagram" data-nome="Instagram (seguir)">
             <span class="net-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></span>
             <span class="proof-number count" data-network="instagram" data-target="153543">153,5K</span>
             <span class="net-label">Instagram</span>
             <span class="net-follow">Seguir</span>
         </a>
-        <a class="net glass reveal" href="https://www.tiktok.com/@diretamentedafronteira" target="_blank" rel="noopener" data-id="seguir-tiktok" data-nome="TikTok (seguir)">
+        <a class="net glass reveal" href="go/?s=tiktok" data-id="tiktok" data-nome="TikTok (seguir)">
             <span class="net-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.31 6.31 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg></span>
             <span class="proof-number count" data-network="tiktok" data-target="87262">87,3K</span>
             <span class="net-label">TikTok</span>
             <span class="net-follow">Seguir</span>
         </a>
-        <a class="net glass reveal" href="https://www.youtube.com/@diretamentedafronteira" target="_blank" rel="noopener" data-id="seguir-youtube" data-nome="YouTube (seguir)">
+        <a class="net glass reveal" href="go/?s=youtube" data-id="youtube" data-nome="YouTube (seguir)">
             <span class="net-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></span>
             <span class="proof-number count" data-network="youtube" data-target="15400">15,4K</span>
             <span class="net-label">YouTube</span>
             <span class="net-follow">Seguir</span>
         </a>
         </div>
+        <!-- último vídeo longo do canal (feed público do YouTube via dados.php); sem dado, o bloco não aparece -->
+        <a class="yt-card glass" id="yt-card" data-id="yt-video" data-nome="Último vídeo do YouTube" href="go/?s=youtube" hidden>
+            <span class="yt-thumb"><img id="yt-img" alt="" width="480" height="270"><span class="yt-new">Vídeo novo</span><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></span>
+            <span class="yt-title" id="yt-title"></span>
+        </a>
     </section>
 
-    <!-- AVISO EM DESTAQUE (dourado; vermelho fora da paleta) -->
+    <!-- AVISO EM DESTAQUE -->
     <div class="alert glass reveal" role="note">
         <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1" fill="currentColor"/></svg>
         <div>
@@ -725,18 +897,15 @@
         </div>
     </div>
 
-    
-
-    
     <!-- MAIS DO DIEGO -->
-    <h2 class="section-title reveal" id="mais" data-menu="Mais"><span class="st gold-text">Mais do Diego</span><span class="sub" aria-hidden="true">conteúdo</span></h2>
+    <h2 class="section-title reveal" id="mais"><span class="st gold-text">Mais do Diego</span><span class="sub" aria-hidden="true">conteúdo</span></h2>
     <div class="list">
-        <a class="row glass reveal" data-id="blog" data-nome="Blog" href="https://blog.diretamentedafronteira.com.br/" target="_blank" rel="noopener">
+        <a class="row glass reveal" data-id="blog" data-nome="Blog" href="go/?s=blog">
             <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
             <span class="row-text"><span class="link-title">Ler o blog</span></span>
             <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </a>
-        <a class="row glass reveal" data-id="arq" data-nome="ARQ (indicação)" href="https://www.arqfinance.com/referrals/general?referralCode=diretamentedafronteira_HUc" target="_blank" rel="noopener">
+        <a class="row glass reveal" data-id="arq" data-nome="ARQ (indicação)" href="go/?s=arq">
             <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>
             <span class="row-text"><span class="link-title">ARQ · app para finanças globais</span></span>
             <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -744,14 +913,14 @@
         <p class="list-note reveal">ARQ: troque, poupe, invista e gaste em dólar. Cadastre-se pelo meu link.</p>
     </div>
 
-    <footer class="footer"><img src="logo-ddf.webp" width="280" height="280" alt="Diretamente da Fronteira" loading="lazy"><strong>Não vendo nem envio mercadorias</strong>: só divulgo lojas.<br>© 2026 Diretamente da Fronteira · Assessoria de imigração para o Paraguai</footer>
+    <footer class="footer"><img data-src="logo-ddf.webp" width="280" height="280" alt="Diretamente da Fronteira"><strong>Não vendo nem envio mercadorias</strong>: só divulgo lojas.<br>© 2026 Diretamente da Fronteira · Assessoria de imigração para o Paraguai</footer>
 
 </main>
 
-<!-- BARRA FIXA: aparece quando o botão da assessoria sai da tela -->
+<!-- BARRA FIXA: muda conforme o assunto escolhido (WhatsApp só para assunto sério: morar, carro, empresa) -->
 <div class="dock" id="dock" aria-hidden="true">
-    <a class="btn btn-gold shine" data-id="dock-whatsapp" href="https://wa.me/595991233424?text=Ol%C3%A1%2C%20Diego!%20Vim%20pelo%20seu%20link.%20Quero%20montar%20minha%20base%20no%20Paraguai%20(resid%C3%AAncia%20%2F%20empresa%20%2F%20impostos).%20Meu%20caso%20%C3%A9%3A%20" target="_blank" rel="noopener" tabindex="-1" data-nome="Assessoria WhatsApp (barra fixa)">
-        <svg aria-hidden="true"><use href="#wa"/></svg> Falar com o Diego sobre meu caso
+    <a class="btn btn-gold shine" id="dock-btn" data-id="wa-barra" data-nome="Barra fixa" href="go/?s=wa-morar" tabindex="-1">
+        <svg aria-hidden="true" id="dock-ico"><use href="#wa"/></svg> <span id="dock-txt">Falar com o Diego sobre meu caso</span>
     </a>
 </div>
 
@@ -815,19 +984,104 @@
             .catch(function () {});
     } catch (e) {}
 
-    /* ── BARRA FIXA DO WHATSAPP ── */
+    /* ── v9: ESCOLHA DO ASSUNTO ──
+       ?i=carro|morar|empresa|iphone|compras|ponte abre a página já no assunto (use nos links de story/ManyDDF).
+       A escolha fica guardada na sessão e vai junto no clique (/go/?i=...), para o relatório mostrar o que cada um procurou. */
+    var INTENTS = ['morar', 'carro', 'empresa', 'iphone', 'compras', 'ponte'];
+    var DOCK = {
+        morar:   { s: 'wa-morar',   wa: true,  t: 'Falar com o Diego sobre meu caso' },
+        carro:   { s: 'wa-carro',   wa: true,  t: 'Carro: falar com o Diego' },
+        empresa: { s: 'wa-empresa', wa: true,  t: 'Empresa: falar com o Diego' },
+        iphone:  { s: 'app',        wa: false, t: 'Ver preços no app Paraguai na Mão' },
+        compras: { s: 'app',        wa: false, t: 'Ver preços no app Paraguai na Mão' },
+        ponte:   { s: 'app',        wa: false, t: 'Abrir o app Paraguai na Mão' }
+    };
+    window.__bioIntent = 'morar';
+    function escolher(i, porToque) {
+        if (INTENTS.indexOf(i) < 0) return;
+        window.__bioIntent = i;
+        try { sessionStorage.setItem('ddf_i', i); } catch (e) {}
+        [].forEach.call(document.querySelectorAll('.topnav-track a[data-i]'), function (a) {
+        a.addEventListener('click', function () { escolher(a.getAttribute('data-i'), true); });
+    });
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-i') === i ? 'true' : 'false'); });
+        [].forEach.call(document.querySelectorAll('.pick-panel'), function (p) { p.hidden = p.getAttribute('data-p') !== i; });
+        var d = DOCK[i], a = document.getElementById('dock-btn');
+        if (a) {
+            a.setAttribute('data-go', d.s);
+            document.getElementById('dock-txt').textContent = d.t;
+            document.getElementById('dock-ico').style.display = d.wa ? '' : 'none';
+        }
+        var ass = document.getElementById('assessoria');
+        if (ass) ass.hidden = (i === 'morar');
+        if (window.__bioLinks) window.__bioLinks();
+        if (porToque && window.__bioEvento) window.__bioEvento('assunto:' + i);
+    }
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) {
+        c.addEventListener('click', function () { escolher(c.getAttribute('data-i'), true); });
+    });
+    (function () {
+        var q = '';
+        try { q = (new URLSearchParams(location.search).get('i') || sessionStorage.getItem('ddf_i') || '').toLowerCase(); } catch (e) {}
+        escolher(INTENTS.indexOf(q) > -1 ? q : 'morar', false);
+    })();
+
+    /* ── v9: DADOS AO VIVO (dólar do dia, app, último vídeo) — mesmo domínio, sem CORS ── */
+    try {
+        fetch('dados.php', { cache: 'default' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d) return;
+                if (d.dolar) {
+                    document.getElementById('dolar-valor').textContent = d.dolar;
+                    var el = document.getElementById('dolar-hoje');
+                    el.title = 'Fonte: ' + (d.dolar_fonte || 'Paraguai na Mão');
+                    el.hidden = false;
+                }
+                if (d.produtos && d.lojas) {
+                    var t = 'Preços de <b>' + d.produtos + ' produtos</b> em <b>' + d.lojas + ' lojas</b>, dólar do dia e cota de compras.';
+                    document.getElementById('app-text').innerHTML = t;
+                    [].forEach.call(document.querySelectorAll('.js-app-sub'), function (s) { s.textContent = d.produtos + ' produtos em ' + d.lojas + ' lojas'; });
+                }
+                if (d.video && /^[A-Za-z0-9_-]{11}$/.test(d.video.id)) {
+                    var c = document.getElementById('yt-card');
+                    document.getElementById('yt-title').textContent = d.video.titulo;
+                    document.getElementById('yt-img').setAttribute('data-src', 'https://i.ytimg.com/vi/' + d.video.id + '/hqdefault.jpg');
+                    if (window.__bioLazy) window.__bioLazy(document.getElementById('yt-img'));
+                    c.setAttribute('data-go', 'yt-video');
+                    c.setAttribute('data-v', d.video.id);
+                    c.hidden = false;
+                    if (window.__bioLinks) window.__bioLinks();
+                }
+            })
+            .catch(function () {});
+    } catch (e) {}
+
+    /* ── v9: IMAGENS ABAIXO DA 1ª TELA só carregam perto de aparecer (o lazy nativo baixa cedo demais) ── */
+    (function () {
+        var imgs = [].slice.call(document.querySelectorAll('img[data-src]'));
+        function carregar(img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+        if (!('IntersectionObserver' in window)) { imgs.forEach(carregar); window.__bioLazy = carregar; return; }
+        var io = new IntersectionObserver(function (en) {
+            en.forEach(function (e) { if (e.isIntersecting) { carregar(e.target); io.unobserve(e.target); } });
+        }, { rootMargin: '300px 0px' });
+        imgs.forEach(function (i) { io.observe(i); });
+        window.__bioLazy = function (img) { io.observe(img); };
+    })();
+
+    /* ── BARRA FIXA: aparece depois que o cartão do assunto sai da tela ── */
     (function () {
         var dock = document.getElementById('dock');
-        var cta = document.getElementById('cta-principal');
+        var pick = document.querySelector('.pick');
         var footer = document.querySelector('.footer');
         var mostrando = null;
         var guiasVisiveis = false;
         var blocoGuias = document.getElementById('offer');
         function atualizar() {
             var h = window.innerHeight;
-            var ctaFora = cta.getBoundingClientRect().bottom < 0;
-            var rodapeVisivel = footer.getBoundingClientRect().top < h + 110; // some antes de cobrir o último cartão
-            var mostrar = ctaFora && !rodapeVisivel && !guiasVisiveis;
+            var fora = pick.getBoundingClientRect().bottom < 0;
+            var rodapeVisivel = footer.getBoundingClientRect().top < h + 110;
+            var mostrar = fora && !rodapeVisivel && !guiasVisiveis;
             if (mostrar === mostrando) return;
             mostrando = mostrar;
             dock.classList.toggle('show', mostrar);
@@ -837,10 +1091,7 @@
         addEventListener('scroll', atualizar, { passive: true });
         addEventListener('resize', atualizar);
         if (blocoGuias && 'IntersectionObserver' in window) {
-            new IntersectionObserver(function (en) {
-                guiasVisiveis = en[0].isIntersecting;
-                atualizar();
-            }, { threshold: 0.05 }).observe(blocoGuias);
+            new IntersectionObserver(function (en) { guiasVisiveis = en[0].isIntersecting; atualizar(); }, { threshold: 0.05 }).observe(blocoGuias);
         }
         atualizar();
     })();
@@ -917,8 +1168,16 @@
     function idOf(el) { return el.getAttribute('data-id') || slug(el.getAttribute('data-nome') || el.textContent); }
 
     function preparar(a) {
-        var id = idOf(a), u;
-        if ((a.getAttribute('href') || '').charAt(0) === '#') return; // âncora interna: não mexer
+        var id = idOf(a), u, h = a.getAttribute('href') || '';
+        if (h.charAt(0) === '#') return; // âncora interna: não mexer
+        /* v9: clique rastreado da casa (/links/go/): leva origem (?src), assunto escolhido (?i) e o vídeo (?v) */
+        if (a.hasAttribute('data-go') || h.indexOf('go/?s=') === 0) {
+            if (!a.hasAttribute('data-go')) a.setAttribute('data-go', (h.match(/[?&]s=([a-z0-9-]+)/) || [0, ''])[1]);
+            var g = 'go/?s=' + a.getAttribute('data-go') + '&src=' + src + '&i=' + (window.__bioIntent || '');
+            if (a.getAttribute('data-v')) g += '&v=' + a.getAttribute('data-v');
+            a.setAttribute('href', g);
+            return;
+        }
         try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
         if (u.hostname === 'wa.me') {
             if (/\[(IG|TT|YT|SITE|BIO)\]$/.test(decodeURIComponent((u.search.match(/[?&]text=([^&]*)/) || [0, ''])[1]))) return;
@@ -934,6 +1193,7 @@
         a.href = u.toString();
     }
     function tudo() { [].forEach.call(document.querySelectorAll('a[href]'), preparar); }
+    window.__bioLinks = tudo;
     tudo();
 
     /* pixels opcionais */
@@ -949,7 +1209,7 @@
         var el = ev.target && ev.target.closest ? ev.target.closest('a[href],button[data-id]') : null;
         if (!el) return;
         var id = idOf(el), p = { content_type: 'link', content_id: id, item_id: id, link_id: id, src: src };
-        var wa = el.getAttribute('data-wa') === '1';
+        var wa = el.getAttribute('data-wa') === '1' || /^wa-/.test(el.getAttribute('data-go') || '');
         try {
             if (window.gtag) {
                 gtag('event', 'select_content', p);
