@@ -10,7 +10,7 @@
  */
 declare(strict_types=1);
 
-const WA = 'https://wa.me/595991233424?text=';
+const WA = 'https://wa.me/595981459106?text=';
 
 function waMsg(string $t): string { return WA . rawurlencode($t); }
 
