@@ -24,9 +24,11 @@ $LINKS = [
     'documentacao'    => 'https://www.diretamentedafronteira.com.br/documentacao/',
     'empresa'         => 'https://www.diretamentedafronteira.com.br/abrir-empresa-no-paraguai/',
     // guias pagos
-    'guia-morar'      => 'https://fronteiraplay.com/ebook.php?slug=morar-no-paraguai',
-    'guia-carro'      => 'https://fronteiraplay.com/ebook.php?slug=levar-carro-para-o-brasil',
-    'plano'           => 'https://fronteiraplay.com/plano.php',
+    'guia-morar'      => 'https://www.diretamentedafronteira.com.br/guias/morar-no-paraguai/',
+    'guia-carro'      => 'https://www.diretamentedafronteira.com.br/guias/levar-carro-para-o-brasil/',
+    'guia-compras'    => 'https://www.diretamentedafronteira.com.br/guias/comprar-em-ciudad-del-este/',
+    'plano'           => 'https://www.diretamentedafronteira.com.br/guias/plano-paraguai-sem-cilada/',
+    'guias'           => 'https://www.diretamentedafronteira.com.br/guias/',
     // guias grátis
     'gratis-carro'    => 'https://www.diretamentedafronteira.com.br/ebookcarro/',
     'gratis-iphone'   => 'https://www.diretamentedafronteira.com.br/ebookiphone/',
@@ -34,8 +36,10 @@ $LINKS = [
     'gratis-cota'     => 'https://www.diretamentedafronteira.com.br/ebookcota/',
     'gratis-ponte'    => 'https://www.diretamentedafronteira.com.br/ebookponte/',
     'gratis-mao'      => 'https://www.diretamentedafronteira.com.br/ebookmao/',
+    // lojas
+    'kitmidia'        => 'https://www.diretamentedafronteira.com.br/kitmidia/',
     // app e conteúdo
-    'app'             => 'https://paraguainamao.com/app',
+    'app'             => 'https://paraguainamao.com/app?o=bio',
     'instagram'       => 'https://www.instagram.com/diretamentedafronteira',
     'facebook'        => 'https://www.facebook.com/diretamentedafronteira',
     'tiktok'          => 'https://www.tiktok.com/@diretamentedafronteira',
@@ -52,6 +56,8 @@ $src  = strtolower((string)($_GET['src'] ?? 'bio'));
 if (!isset(SRCS[$src])) $src = 'bio';
 $i    = strtolower(preg_replace('~[^a-z]~i', '', (string)($_GET['i'] ?? '')));  // intenção escolhida na página
 $i    = substr($i, 0, 12);
+$pos  = substr(strtolower(preg_replace('~[^a-z]~i', '', (string)($_GET['p'] ?? ''))), 0, 12);   // lugar do botão na página
+$ver  = substr(preg_replace('~[^0-9]~', '', (string)($_GET['ver'] ?? '')), 0, 3);              // versão da página
 
 // Último vídeo do YouTube: só id de 11 caracteres válido
 $v = (string)($_GET['v'] ?? '');
@@ -86,6 +92,8 @@ try {
         's'   => $slug,
         'src' => $src,
         'i'   => $i,
+        'p'   => $pos,
+        'ver' => $ver,
         'app' => $app,
         'mob' => (bool)preg_match('~iPhone|Android|Mobile~i', $ua),
         'ref' => (string)parse_url((string)($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_HOST),
