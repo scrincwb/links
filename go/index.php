@@ -37,6 +37,7 @@ $LINKS = [
     // app e conteúdo
     'app'             => 'https://paraguainamao.com/app',
     'instagram'       => 'https://www.instagram.com/diretamentedafronteira',
+    'facebook'        => 'https://www.facebook.com/diretamentedafronteira',
     'tiktok'          => 'https://www.tiktok.com/@diretamentedafronteira',
     'youtube'         => 'https://www.youtube.com/@diretamentedafronteira',
     'blog'            => 'https://blog.diretamentedafronteira.com.br/',
