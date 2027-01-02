@@ -1,9 +1,9 @@
 {
-  "tiktok": 91033,
-  "instagram": 158740,
-  "youtube": 15520,
+  "tiktok": 91035,
+  "instagram": 158746,
+  "youtube": 15500,
   "facebook": 133000,
-  "total": 398293,
+  "total": 398281,
   "atualizado_em": {
     "tiktok": "2027-01-02",
     "instagram": "2027-01-02",
@@ -16,8 +16,8 @@
     "youtube": "2027-01-02",
     "facebook": "2026-12-29"
   },
-  "views_30d": 7798023,
-  "reach_90d": 4511808,
+  "views_30d": 2432917,
+  "reach_90d": 5274451,
   "updated": "2027-01-02",
   "source": "windsor.ai"
 }
