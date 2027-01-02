@@ -1,10 +1,23 @@
 {
-  "tiktok": 91012,
-  "instagram": 153543,
-  "youtube": 15500,
-  "total": 260055,
+  "tiktok": 91033,
+  "instagram": 158740,
+  "youtube": 15520,
+  "facebook": 133000,
+  "total": 398293,
+  "atualizado_em": {
+    "tiktok": "2027-01-02",
+    "instagram": "2027-01-02",
+    "youtube": "2027-01-02",
+    "facebook": "2026-12-29"
+  },
+  "mudou_em": {
+    "tiktok": "2027-01-02",
+    "instagram": "2027-01-02",
+    "youtube": "2027-01-02",
+    "facebook": "2026-12-29"
+  },
   "views_30d": 7798023,
   "reach_90d": 4511808,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "source": "windsor.ai"
 }
